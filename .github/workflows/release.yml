@@ -36,6 +36,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           VERSION_CODE: ${{ github.run_number }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}

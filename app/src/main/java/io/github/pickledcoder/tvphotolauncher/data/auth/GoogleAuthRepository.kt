@@ -49,7 +49,6 @@ class GoogleAuthRepository
         private val json: Json,
         private val tokenStore: OAuthTokenStore,
         private val clientId: String,
-        private val clientSecret: String,
         private val oauthBaseUrl: String = DEFAULT_OAUTH_BASE_URL,
         private val userInfoUrl: String = DEFAULT_USER_INFO_URL,
     ) {
@@ -63,7 +62,6 @@ class GoogleAuthRepository
             json = json,
             tokenStore = tokenStore,
             clientId = BuildConfig.GOOGLE_CLIENT_ID,
-            clientSecret = BuildConfig.GOOGLE_CLIENT_SECRET,
         )
 
         private val _accountState = MutableStateFlow(buildAccountState())
@@ -74,7 +72,7 @@ class GoogleAuthRepository
             return GoogleAccountState(
                 isSignedIn = tokens != null,
                 email = tokens?.email,
-                isConfigured = clientId.isNotBlank() && clientSecret.isNotBlank(),
+                isConfigured = clientId.isNotBlank(),
             )
         }
 
@@ -124,11 +122,6 @@ class GoogleAuthRepository
                             FormBody
                                 .Builder()
                                 .add("client_id", clientId)
-                                .apply {
-                                    if (clientSecret.isNotBlank()) {
-                                        add("client_secret", clientSecret)
-                                    }
-                                }
                                 .add("device_code", deviceCodeResponse.deviceCode)
                                 .add("grant_type", DEVICE_GRANT_TYPE)
                                 .build()
@@ -198,11 +191,6 @@ class GoogleAuthRepository
                     FormBody
                         .Builder()
                         .add("client_id", clientId)
-                        .apply {
-                            if (clientSecret.isNotBlank()) {
-                                add("client_secret", clientSecret)
-                            }
-                        }
                         .add("refresh_token", refreshToken)
                         .add("grant_type", "refresh_token")
                         .build()

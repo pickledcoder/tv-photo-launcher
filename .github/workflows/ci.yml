@@ -25,4 +25,6 @@ jobs:
         run: ./gradlew ktlintCheck testDebugUnitTest lintDebug
 
       - name: Build Debug APK
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
         run: ./gradlew assembleDebug

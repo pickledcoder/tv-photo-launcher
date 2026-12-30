@@ -43,7 +43,6 @@ class GoogleAuthRepositoryTest {
                 json = Json { ignoreUnknownKeys = true },
                 tokenStore = tokenStore,
                 clientId = "test-client-id",
-                clientSecret = "test-secret",
                 oauthBaseUrl = baseUrl,
                 userInfoUrl = "$baseUrl/userinfo",
             )

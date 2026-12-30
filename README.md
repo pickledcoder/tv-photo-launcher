@@ -10,13 +10,27 @@ An open-source, ad-free Android TV / Google TV launcher built with Kotlin and Je
 - **Prebuilt APK & Play Store Ready:** GitHub Actions builds both sideloadable `.apk` releases and `.aab` Play Store bundles
 
 ## Google OAuth Setup (for Calendar & Google Photos Picker)
+
+### For Your Own Releases
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable **Google Calendar API** and **Google Photos Picker API**.
 2. Create an OAuth 2.0 Client ID of type **TVs and Limited Input devices**.
-3. Add the credentials to `local.properties` (never committed to Git):
+3. Add the client ID as a GitHub repository secret named `GOOGLE_CLIENT_ID`.
+4. GitHub Actions will automatically use it for release builds.
+
+### For Local Development
+1. Create a client ID as above (or reuse the one from your releases).
+2. Add to `local.properties` (not committed to Git):
    ```properties
    GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
-   GOOGLE_CLIENT_SECRET=your-client-secret
    ```
+3. Build locally: `./gradlew assembleDebug`
+
+### For Forks and Contributions
+- If you're forking this repo to build your own releases:
+  1. Create your own OAuth 2.0 Client ID in Google Cloud Console (TVs and Limited Input devices type)
+  2. Add it to your fork's GitHub repository secret as `GOOGLE_CLIENT_ID`, or
+  3. Use `local.properties` for local builds (see above)
+- **Note:** No client secret is needed or used. This app is a public OAuth client.
 
 ## Building Locally & Prebuilding APK
 
