@@ -1,0 +1,17 @@
+# Gradle & Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+*/build/
+captures/
+.cxx/
+*.hprof
+
+# Signing & Secrets
+*.jks
+*.keystore
+keystore.properties
+google-services.json
